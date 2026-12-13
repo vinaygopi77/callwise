@@ -5,7 +5,9 @@ A concept exploration of a voice AI that **calls several shops at once** for you
 time slots and proof clips. You approve the plan, step in only when the AI needs you,
 and your address is shared only with the shop you book.
 
-**Live demo:** https://vinaygopi77.github.io/callwise/
+**Live demo (v2, after user testing):** https://vinaygopi77.github.io/callwise/
+
+**Version 1 (before testing):** https://vinaygopi77.github.io/callwise/v1/
 
 Open it on a phone (Chrome or Safari). Add `#b` to the link to see results variant B.
 
@@ -27,3 +29,7 @@ Open it on a phone (Chrome or Safari). Add `#b` to the link to see results varia
 - Test results (decision time, variant, trust rating) are saved only on the device and can be copied as CSV.
 
 Single-file web app: everything is in `index.html`.
+
+## What changed in v2 (after testing with 4 people)
+1. **Know who is coming:** results and booking show the technician, ID verification and jobs done; unverified shops are marked. From P3: “who are these people? We often don’t know who’s coming.”
+2. **Job progress after booking:** assigned → on the way → repair done → pay and rate, with a door code and a late-arrival follow-up. From P2: “you should be able to see the progress and the next steps.”
