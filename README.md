@@ -33,3 +33,4 @@ Single-file web app: everything is in `index.html`.
 ## What changed in v2 (after testing with 4 people)
 1. **Know who is coming:** results and booking show the technician, ID verification and jobs done; unverified shops are marked. From P3: “who are these people? We often don’t know who’s coming.”
 2. **Job progress after booking:** assigned → on the way → repair done → pay and rate, with a door code and a late-arrival follow-up. From P2: “you should be able to see the progress and the next steps.”
+3. **Clearer input and editable plan:** the task box says “Type or speak a task…”, the mic turns into a send arrow while typing and listens inside the box; on the plan, problem, area, time and budget are all editable (saved places, quick times or an exact time), and “Start” sits next to a mic button.
