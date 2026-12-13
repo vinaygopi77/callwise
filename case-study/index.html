@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callwise case study</title>
+<meta name="description" content="Case study: Callwise, a voice AI that calls five shops at once and brings back quotes with proof. Research, 7 approaches, working prototype, field test with 4 people, and v2 built from the feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0E1116;--mut:#5A6170;--line:#E4E7EC;--soft:#F3F5F8;--blue:#0066D6;--green:#1E7B34;--orange:#C93400;--red:#D70015}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,4vw)}
+.nav{position:sticky;top:0;z-index:5;background:#ffffffee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:18px;align-items:center;height:60px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:500}.nav a:hover{color:var(--ink)}
+.nav b{font-size:16px;margin-right:8px;color:var(--ink)}
+.nav a,.nav b{flex:none}
+header{padding:64px 0 40px}
+.kick{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.025em;margin:12px 0 18px;text-wrap:balance}
+.lede{font-size:clamp(19px,2.2vw,23px);line-height:1.45;color:#2A303A;max-width:820px;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:14px;font-weight:600;text-decoration:none;font-size:16px}
+.b1{background:var(--blue);color:#fff}.b2{background:var(--soft);color:var(--ink)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.meta div{font-size:15px}.meta span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.02em;margin:6px 0 16px;text-wrap:balance}
+h3{font-size:21px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:760px}
+.tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.tldr div{background:var(--soft);border-radius:16px;padding:18px}.tldr b{display:block;font-size:13px;letter-spacing:.06em;color:var(--blue);margin-bottom:6px}
+figure{margin:24px 0 0}figure img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.screens{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 14px;scroll-snap-type:x mandatory}
+.screens figure{flex:0 0 220px;margin:0;scroll-snap-align:start}.screens img{border-radius:26px}
+.quote{border-left:0;background:var(--soft);border-radius:16px;padding:20px 22px;margin:14px 0;font-size:19px;line-height:1.45}
+.quote cite{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:6px}
+.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+ul.k{padding-left:20px;margin:0 0 14px}ul.k li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}
+.tw{overflow-x:auto}
+.ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ai div{border:1px solid var(--line);border-radius:16px;padding:18px}.ai b{display:block;margin-bottom:6px}
+.video{aspect-ratio:9/16;max-width:320px;border-radius:24px;overflow:hidden;background:#000}
+.video video{width:100%;height:100%;display:block}
+footer{padding:48px 0 80px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+@media(max-width:600px){.tldr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.meta,.tldr{grid-template-columns:repeat(2,minmax(0,1fr))}.q3,.ai,.ch{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="wrap"><b>Callwise</b><a href="#tldr">Summary</a><a href="#brief">Brief</a><a href="#research">Research</a><a href="#explore">7 approaches</a><a href="#design">Design</a><a href="#test">Testing</a><a href="#v2">v1 → v2</a><a href="#ai">AI</a><a href="#next">Next</a></div></nav>
+
+<header class="wrap">
+<div class="kick">Case study · Concept exploration · Dec 2026</div>
+<h1>Callwise: let a voice AI make the calls, so people only make the decision</h1>
+<p class="lede">Getting a home repair done in Indian cities means calling four or five shops, repeating yourself in mixed languages, and guessing who will turn up. I designed and built a phone app where one spoken sentence becomes five parallel calls, a comparison with proof, and a booking you approve. I tested it with four people in a mall, then rebuilt it from what they said.</p>
+<div class="cta"><a class="btn b1" href="../">Try the app (v2)</a><a class="btn b2" href="../v1/">See v1, before testing</a><a class="btn b2" href="https://github.com/vinaygopi77/callwise">Code on GitHub</a></div>
+<div class="meta"><div><span>Role</span>Solo: research, design, prototype</div><div><span>Time</span>3 days</div><div><span>Built with</span>Figma, HTML/JS, Claude as a build partner</div><div><span>Tested with</span>4 people, in person</div></div>
+</header>
+
+<section id="tldr"><div class="wrap">
+<div class="kick">Summary</div><h2>From a phone-call chore to one decision</h2>
+<div class="tldr">
+<div><b>PROBLEM</b>Many local shops are only reachable by phone. Every quote costs a call, in a mix of languages, with no record.</div>
+<div><b>IDEA</b>Say the task once. Callwise calls five shops at once, asks the same questions, and returns prices with a clip as proof.</div>
+<div><b>TESTED</b>Four people tried it in a mall. They liked the speed, and asked who would come and what happens after booking.</div>
+<div><b>CHANGED</b>v2 adds a verified technician profile, a job tracker, clearer controls, and colours that pass contrast checks.</div>
+</div>
+<figure><img src="img/Concept-scoring-matrix.webp" alt="Scoring of seven approaches; Callwise scores 28 of 30" loading="lazy"><figcaption>I explored seven ways to solve the problem and scored them; Callwise won on effort, speed and reach to local shops. Its weakest score, trust, became the focus of v2.</figcaption></figure>
+</div></section>
+
+<section id="brief"><div class="wrap">
+<div class="kick">1 · Brief</div><h2>One page before any screen</h2>
+<p>I wrote the brief first, so every later decision had something to answer to: who it is for, what they do today, the constraints, where AI actually helps, and how I would know it works.</p>
+<figure><img src="img/Product-brief.webp" alt="One-page product brief for Callwise" loading="lazy"><figcaption>Primary metric: time to a confirmed booking (target under 5 minutes). Guardrails: trust rating of 4 or more, and zero bookings the user did not approve.</figcaption></figure>
+</div></section>
+
+<section id="research"><div class="wrap">
+<div class="kick">2 · Research</div><h2>People already have a process. It just costs them calls and trust.</h2>
+<p>I spoke to four people in a mall in Hyderabad, in Telugu and English. In three of the four sessions I first asked how they get home repairs done today, then walked them through the prototype. Sessions were recorded, transcribed and translated, and I kept only lines the transcript clearly supported.</p>
+<div class="q3">
+<div class="quote">“I use Urban Company or similar apps.”<cite>Participant 3: apps exist, but only for listed partners</cite></div>
+<div class="quote">“Usually you have to check the ratings on Google.”<cite>Participant 4: ratings are the trust signal today</cite></div>
+<div class="quote">“You’re busy on weekdays. You end up calling 4–5 people.”<cite>Participant 3: the cost is time and repetition</cite></div>
+</div>
+<h3>What I took from it</h3>
+<ul class="k"><li><b>The pain is the calling,</b> not a lack of options. People know where to look; they don’t have time to call everyone.</li><li><b>Trust is about the person who comes,</b> not just the shop’s rating.</li><li><b>Voice and mixed languages are normal.</b> Nobody types “AC not cooling, Kukatpally, under 800” in English.</li></ul>
+</div></section>
+
+<section id="explore"><div class="wrap">
+<div class="kick">3 · Exploration</div><h2>Seven genuinely different approaches, one picked</h2>
+<p>Instead of three variations of one screen, I sketched seven different ways to solve the problem: a marketplace, a WhatsApp bot, job bidding, an AI that calls for you, a call notebook, neighbour referrals, and a family concierge. I scored each against the research.</p>
+<figure><img src="img/Concepts-overview-board.webp" alt="Seven concept cards with wireframes, pros, cons and scores" loading="lazy"><figcaption>Callwise reaches shops that are not on any app and removes the calls entirely. It borrows three ideas from the others: verified technicians (marketplace), transcripts and proof clips (call notebook), and family approval (family concierge).</figcaption></figure>
+</div></section>
+
+<section id="design"><div class="wrap">
+<div class="kick">4 · Design</div><h2>Three chapters: how the AI shows itself, how voice and text mix, and how privacy feels</h2>
+<div class="screens" aria-label="App screens">
+<figure><img src="img/s02-home.webp" alt="Callwise home" loading="lazy"><figcaption>Home: one ask, by voice or text</figcaption></figure>
+<figure><img src="img/s03-listening.webp" alt="Listening screen with Telugu-English speech" loading="lazy"><figcaption>Listening: mixed Telugu and English</figcaption></figure>
+<figure><img src="img/s04-plan.webp" alt="Plan to approve with editable fields" loading="lazy"><figcaption>A plan you approve and can correct</figcaption></figure>
+<figure><img src="img/s05-needs-you.webp" alt="Needs you sheet" loading="lazy"><figcaption>“Needs you”: the AI won’t guess</figcaption></figure>
+<figure><img src="img/s06-live-otp.webp" alt="Live calls with OTP protection" loading="lazy"><figcaption>Live calls with OTP protection</figcaption></figure>
+<figure><img src="img/s08-best-match.webp" alt="Best match with verified technician" loading="lazy"><figcaption>Best match, with who will come</figcaption></figure>
+<figure><img src="img/s10-compare.webp" alt="Compare quotes table" loading="lazy"><figcaption>Variant B: compare and choose</figcaption></figure>
+<figure><img src="img/s11-tracker.webp" alt="Job tracker" loading="lazy"><figcaption>Job tracker after booking</figcaption></figure>
+<figure><img src="img/s13-settings.webp" alt="Settings with 11 languages and Simple mode" loading="lazy"><figcaption>11 languages and Simple mode</figcaption></figure>
+<figure><img src="img/s14-privacy.webp" alt="Privacy and recordings" loading="lazy"><figcaption>Privacy and recordings</figcaption></figure>
+</div>
+<div class="ch">
+<div><h3>AI-native design language</h3><ul class="k"><li>Each state has its own shape and colour: listening (blue wave), thinking (orbit), calling (rings), <b>needs you</b> (orange, the only state that interrupts), done (green check).</li><li>Confidence is shown, not hidden: “price unclear” when a shop said “seven-fifty, maybe eight hundred”.</li><li>The AI hands control back with a reason and a countdown, and says what it will do if you don’t answer.</li><li>Undo and override everywhere: edit the plan, remove a shop, stop all, correct an answer, undo a booking for 2 minutes.</li></ul></div>
+<div><h3>Text ↔ voice</h3><ul class="k"><li>Read by default, listen for proof: every price has a 5-second clip of what the shop actually said.</li><li>Speak or type, and answer the AI by tapping, typing or voice.</li><li>Code-mixed speech is shown as spoken (“Saar, total 700 avthundi”), with one tap to translate.</li><li>You use your language; each shop is spoken to in its own. 11 Indian languages.</li></ul>
+<h3>Privacy as patterns, not policy text</h3><ul class="k"><li>Shops hear that it’s an AI and that the call is recorded, and can refuse; one test shop did.</li><li>Share in steps: area only while calling, address only after booking, masked number always.</li><li>OTPs, Aadhaar and card numbers are never spoken without you.</li><li>A privacy receipt shows what went to whom; unpicked recordings delete in 24 hours.</li></ul></div>
+</div>
+<h3>For parents and older users</h3>
+<p>Simple mode gives one big Speak button, larger text and spoken answers, and always recommends one option. “Ask Divya first” sends the booking to a family member to approve from her own phone.</p>
+<figure><img src="img/Brand-sheet.webp" alt="Brand sheet with logo, type, colours and contrast check" loading="lazy"><figcaption>Brand sheet. Each colour means one thing. Checking contrast showed four failing pairs, including white text on dark-mode green at 2.0:1; all now pass WCAG AA.</figcaption></figure>
+</div></section>
+
+<section id="test"><div class="wrap">
+<div class="kick">5 · Testing</div><h2>Four people, a mall, and one task</h2>
+<p><b>Method, stated honestly:</b> four guided walkthroughs in person. I asked about their current process first, then gave them the phone with one task (“Your AC isn’t cooling. Get it fixed today under ₹800.”) and explained when they got stuck. That makes this early, qualitative evidence, not a usability benchmark.</p>
+<div class="tw"><table><thead><tr><th>What we saw</th><th>What it told me</th><th>What I did</th></tr></thead><tbody>
+<tr><td>Participants followed the idea quickly. Comments included “Nice. Good idea. It’s very easy to use.” and “It’s great!”</td><td>The core concept is clear.</td><td>Kept the flow; no new steps added.</td></tr>
+<tr><td>“Top-rated is fine… but who are these people? We often don’t know who’s coming.”</td><td>Trust is about the person at the door.</td><td>Verified technician card and profile.</td></tr>
+<tr><td>“You should be able to see the progress and the next steps.”</td><td>The journey doesn’t end at “Booked”.</td><td>Job tracker and Active job card.</td></tr>
+<tr><td>Participants answered the “split or window AC?” question quickly, including by voice.</td><td>The handover pattern works.</td><td>Kept; added “Correct it”.</td></tr>
+<tr><td>Language came up in the conversation, alongside trust in ratings.</td><td>Language is expected, not a bonus.</td><td>Language shown per call; 11 languages in settings.</td></tr>
+</tbody></table></div>
+<p style="margin-top:16px;font-size:15px;color:var(--mut)">The app also logs decision time and a trust rating after every booking, so the A/B comparison (AI picks vs you compare) can be measured as more people use it. With four guided sessions I treat it as a signal, not a result.</p>
+</div></section>
+
+<section id="v2"><div class="wrap">
+<div class="kick">6 · v1 → v2</div><h2>What changed after testing</h2>
+<figure><img src="img/Before-after-1-Results.webp" alt="Results screen before and after testing" loading="lazy"><figcaption>Know who is coming: photo, ID check, experience and a tap-through profile.</figcaption></figure>
+<figure><img src="img/Before-after-2-Booking.webp" alt="Booking screen before and after testing" loading="lazy"><figcaption>See what happens next: assigned, on the way, repair done, pay and rate, with a late-arrival follow-up and a door code.</figcaption></figure>
+<h3>Then I reviewed my own v2 like a stranger would</h3>
+<figure><img src="img/Design-review-before-after.webp" alt="Four design review fixes before and after" loading="lazy"><figcaption>Four fixes, each with a reason: tappable OTP buttons, neutral call cards, one main action, and a collapsible privacy receipt. Also: editable area and time on the plan, and a voice button next to Start instead of a second big button.</figcaption></figure>
+</div></section>
+
+<section id="ai"><div class="wrap">
+<div class="kick">7 · Working with AI</div><h2>AI sped up the work; the judgment stayed mine</h2>
+<div class="ai">
+<div><b>Research, not replaced</b>AI transcribed and translated the Telugu-English recordings. The first model garbled lines (it guessed Kannada and Chinese), so I switched to a larger model and kept only lines it clearly understood.</div>
+<div><b>Possibilities, not decisions</b>AI helped draft seven concepts and build the prototype quickly. I scored the concepts, chose one, and rejected outputs that looked fine but worked badly: an all-green call screen, four competing buttons, buttons that failed contrast.</div>
+<div><b>Clear intent, better output</b>Each change started from a reason (“green means done, so use it only for done”). Precise briefs produced usable code on the first try far more often than vague ones.</div>
+</div>
+<h3>Designing for AI failure</h3>
+<p>The interface assumes the AI will sometimes be wrong: unclear prices are flagged, not rounded; unknown details go to “Needs you” instead of a guess; every answer you gave can be corrected; and nothing is booked without your approval.</p>
+</div></section>
+
+<section id="next"><div class="wrap">
+<div class="kick">8 · Next</div><h2>What I’d test before building for real</h2>
+<ul class="k"><li><b>A real-call pilot</b> with ten local shops: how do shop owners react to an AI caller, and how often do they refuse recording?</li><li><b>Cost per booking:</b> five AI calls per task must cost less than the value a user gets.</li><li><b>Verification partner</b> for technician ID checks, and what happens when a shop sends someone else.</li><li><b>Unguided testing</b> with 8–10 people, comparing variant A and B on time to book and trust.</li><li><b>Legal check</b> on AI disclosure and call recording consent.</li></ul>
+<div class="cta"><a class="btn b1" href="../">Try the app (v2)</a><a class="btn b2" href="../v1/">See v1</a></div>
+</div></section>
+
+<footer><div class="wrap">Callwise is a concept exploration. Shops, calls, voices and profiles in the prototype are simulated sample data. Designed and built by Vinay Gopi, December 2026.</div></footer>
+</body>
+</html>

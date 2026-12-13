@@ -7,6 +7,8 @@ and your address is shared only with the shop you book.
 
 **Live demo (v2, after user testing):** https://vinaygopi77.github.io/callwise/
 
+**Case study:** https://vinaygopi77.github.io/callwise/case-study/
+
 **Version 1 (before testing):** https://vinaygopi77.github.io/callwise/v1/
 
 Open it on a phone (Chrome or Safari). Add `#b` to the link to see results variant B.
