@@ -12,7 +12,7 @@
    COLOUR Apple system colours: blue acting, orange needs you, green done, red stop; AI glow in blue-violet-pink-orange
    TYPE SF Pro (system font) with large iOS titles
    LAYOUT a 390x844 phone centred on desktop; full screen on a phone */
-:root{color-scheme:light dark;--bg:light-dark(#E5E5EA,#000000);--sc:light-dark(#FFFFFF,#000000);--s1:light-dark(#F2F2F7,#1C1C1E);--s2:light-dark(#E5E5EA,#2C2C2E);--ln2:light-dark(#C6C6C8,#38383A);--ink:light-dark(#000000,#FFFFFF);--mut:light-dark(#6C6C70,#98989F);--cy:light-dark(#007AFF,#0A84FF);--vi:light-dark(#8944AB,#BF5AF2);--am:light-dark(#C93400,#FF9F0A);--mi:light-dark(#248A3D,#30D158);--rd:light-dark(#D70015,#FF453A);--onc:#FFFFFF;--key:light-dark(#E5E5EA,#333333);--gb:#4F8BFF;--gr:#B86BFF;--gy:#FF6AA8;--gg:#FF9F45}
+:root{color-scheme:light dark;--bg:light-dark(#E5E5EA,#000000);--sc:light-dark(#FFFFFF,#000000);--s1:light-dark(#F2F2F7,#1C1C1E);--s2:light-dark(#E5E5EA,#2C2C2E);--ln2:light-dark(#C6C6C8,#38383A);--ink:light-dark(#000000,#FFFFFF);--mut:light-dark(#6C6C70,#98989F);--cy:light-dark(#0066D6,#0A84FF);--vi:light-dark(#8944AB,#BF5AF2);--am:light-dark(#C93400,#FF9F0A);--mi:light-dark(#1E7B34,#30D158);--rd:light-dark(#D70015,#FF453A);--onc:#FFFFFF;--btn:#0066D6;--btng:#1E7B34;--key:light-dark(#E5E5EA,#333333);--gb:#4F8BFF;--gr:#B86BFF;--gy:#FF6AA8;--gg:#FF9F45}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body[data-mode=light]{color-scheme:light}body[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -62,8 +62,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .seg button.on{background:light-dark(#FFFFFF,#636366);font-weight:600;box-shadow:0 3px 8px #0000001f,0 1px 1px #0000000a}
 .chip{height:38px;padding:0 14px;border-radius:12px;background:var(--s1);font-size:13px;font-weight:500;white-space:nowrap}
 .btn{height:52px;border-radius:16px;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
-.b-cy{background:var(--cy);color:var(--onc)}
-.b-mi{background:var(--mi);color:var(--onc)}
+.b-cy{background:var(--btn);color:#fff}
+.b-mi{background:var(--btng);color:#fff}
 .b-gh{background:var(--s1)}
 .b-cy:active,.b-mi:active,.b-gh:active{transform:scale(.98)}
 .sug{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--cy) 12%,var(--sc));border:1px solid color-mix(in srgb,var(--cy) 45%,transparent);margin-bottom:12px;width:100%;text-align:left;animation:glow 3s ease-in-out infinite}
@@ -270,7 +270,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;
 .play{width:30px;height:30px;border-radius:50%;background:var(--s2);display:inline-grid;place-items:center;color:var(--ink)}
 .tr5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .tr5 button{height:44px;border-radius:12px;background:var(--s2);font-weight:700}
-.tr5 button.on{background:var(--cy);color:var(--onc)}
+.tr5 button.on{background:var(--btn);color:#fff}
 </style>
   <section class="ov" id="flow" aria-label="Callwise task">
     <div class="ovh"><button class="icb" data-a="fback" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="fT">New task</h2><span id="fS" class="st" style="color:var(--cy)">LISTENING</span></div>
